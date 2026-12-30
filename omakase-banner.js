@@ -11,13 +11,13 @@
   document.head.appendChild(f);
 
   // penuhi lebar kolom Carrd di HP maupun desktop
-  host.style.cssText = "display:block;width:min(860px, calc(100vw - 32px));max-width:100%;min-width:0;margin:0 auto";
+  host.style.cssText = "display:block;position:relative;max-width:none;min-width:0;flex:none;margin:0";
   host.attachShadow({ mode: "open" }).innerHTML = `
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-.b{container-type:inline-size;width:100%;max-width:860px;margin:0 auto;background:#000144;color:#fff;font:500 15px/1.5 Archivo,system-ui,sans-serif;text-align:left;border-radius:3px;overflow:hidden}
-.s{height:24px;background:repeating-conic-gradient(#f3efe4 0 25%,#000144 0 50%) 0 0/24px 24px}
-.in{padding:26px 20px}
+.b{container-type:inline-size;width:100%;margin:0;background:transparent;color:#fff;font:500 15px/1.5 Archivo,system-ui,sans-serif;text-align:left;overflow:hidden}
+.s{height:24px;background:repeating-conic-gradient(#f3efe4 0 25%,transparent 0 50%) 0 0/24px 24px}
+.in{max-width:960px;margin:0 auto;padding:26px 20px}
 .j{font:700 15px 'Fuzzy Bubbles',cursive;color:#ffd75e}
 h2{font:900 clamp(34px,11cqw,62px)/.92 Archivo,system-ui,sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin:6px 0 12px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:16px;margin:26px 4px}
@@ -50,4 +50,15 @@ a.x{background:transparent;color:#ffd75e;box-shadow:inset 0 0 0 2px #ffd75e}a.x:
 <div class="btn"><a href="https://t.me/omakaseya" target="_blank" rel="noopener">Chat lewat Telegram</a>
 <a class="x" href="https://x.com/_omakaseya" target="_blank" rel="noopener">Chat lewat Twitter</a></div>
 </div><div class="s"></div></div>`;
+
+  // Lebarkan sampai tepi layar, apa pun lebar kolom Carrd-nya
+  function full() {
+    host.style.left = "0px";
+    host.style.width = document.documentElement.clientWidth + "px";
+    if (host.offsetParent) host.style.left = -host.getBoundingClientRect().left + "px";
+  }
+  full();
+  window.addEventListener("resize", full);
+  window.addEventListener("load", full);
+  if (window.ResizeObserver) new ResizeObserver(full).observe(host.parentNode);   // saat section Carrd baru dibuka
 })();
