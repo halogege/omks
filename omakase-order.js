@@ -186,12 +186,14 @@ details[open] summary::after{transform:rotate(45deg)}
       const r=await fetch(API,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
       if(!j.ok)throw new Error(j.message||'Gagal mengirim. Silakan coba lagi.');done(j,body.platform)}
      catch(e){$('#err').textContent=e.message;busy=false;$('#go').textContent='Kirim order';paint()}} // KEY dipertahankan: coba ulang tidak membuat order ganda
-    function done(j,platform){KEY=null;const dl=j.deadline?new Date(j.deadline+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'-';
+    function done(j,platform){const track='https://omakase.uwu.ai/?kode='+encodeURIComponent(j.code)+'#tracker';KEY=null;const dl=j.deadline?new Date(j.deadline+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'-';
      $('#form').hidden=true;const d=$('#done');d.hidden=false;
      d.innerHTML=`<div class="ok"><p class="tagline">Order diterima${j.duplicate?' (sudah tercatat sebelumnya)':''}</p><div class="code">${esc(j.code)}</div>
-     <p>${(j.items||[]).map(i=>esc(i.label)).join(', ')}</p><p class="dl"><span>Perkiraan deadline</span><b>${esc(dl)}</b></p><p class="small">Simpan kode ini. Pembaca akan menghubungimu lewat <b>${esc(platform)}</b>.</p></div>
+     <p>${(j.items||[]).map(i=>esc(i.label)).join(', ')}</p><p class="dl"><span>Perkiraan deadline</span><b>${esc(dl)}</b></p><p class="small">Simpan kode ini. Pembaca akan menghubungimu lewat <b>${esc(platform)}</b>.</p>
+     <p class="small">Link tracker pesananmu:<br><a id="tl" href="${esc(track)}" target="_blank" rel="noopener" style="color:var(--hi);word-break:break-all">${esc(track)}</a></p><button class="btn" type="button" id="copy">Salin link tracker</button></div>
      <section class="card c2"><div class="top"><span>Pembayaran</span><em>last step ✦</em></div><p class="total">Total <b>${idr(j.total)}</b></p><p class="hint">Bayar dengan QRIS, lalu <b>kirim bukti pembayaran lewat chat</b> ke pembaca.</p>
-     <img class="qris" src="${BASE}/qris.png" alt="Kode QRIS" onerror="this.style.display='none'"></section>`;host.scrollIntoView({behavior:'auto',block:'start'});note()}
+     <img class="qris" src="${BASE}/qris.png" alt="Kode QRIS" onerror="this.style.display='none'"></section>`;
+     $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(track);$('#copy').textContent='Link disalin ✓'}catch(e){prompt('Salin link ini:',track)}};host.scrollIntoView({behavior:'auto',block:'start'});note()}
     $('#go').addEventListener('click',submit);['name','contact','email'].forEach(i=>$('#'+i).addEventListener('input',paint));
     fetch(BASE+'/menus.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>{CFG=c;build();paint()}).catch(()=>{});
   }
