@@ -1,180 +1,259 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
-<title>任せ屋、 OMAKASEYA: Tarot Reading Form</title>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?display=swap&family=Archivo:wght@400;500;600;700;800;900&family=Fuzzy+Bubbles:wght@700&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000144">
+<meta property="og:title" content="✦ 任せ屋 ✦ | READING TRACKER">
+<meta property="og:description" content="Omakaseya's Reading Tracker. Status bersifat view-only dan diperbarui oleh Admin. Nama, kontak, dan email disensor.">
+<title>✦ 任せ屋 ✦ | READING TRACKER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?display=swap&family=Archivo:wght@400;500;600;700;900&family=Fuzzy+Bubbles:wght@700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('omk-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
-:root{color-scheme:light;--ink:#000144;--paper:#f3efe4;--lilac:#d8d9fb;--sky:#cfe6f2;--mute:#6b6c99;--hi:#ffd75e;--red:#c4161c}
+:root{color-scheme:light;--bg:#f3efe4;--fg:#000144;--mute:#6b6c99;--card:#fff;--line:rgba(0,1,68,.18);--head:#000144;--headfg:#fff;--hover:rgba(255,215,94,.3);--hi:#ffd75e;--red:#c4161c;--lilac:#d8d9fb;--sky:#cfe6f2;--sh:rgba(0,0,0,.28);
+--b-rec-bg:#cfe6f2;--b-rec-fg:#000144;--b-pro-bg:#ffd75e;--b-pro-fg:#000144;--b-del-bg:#bbf7d0;--b-del-fg:#000144;--b-can-bg:#000144;--b-can-fg:#fff}
+html.dark{color-scheme:dark;--bg:#07070f;--fg:#f1f1ff;--mute:#9b9cc6;--card:#0f0f1c;--line:#2b2b42;--hover:rgba(255,215,94,.14);--lilac:#23244f;--sky:#1a2f3d;--sh:rgba(255,255,255,.12);
+--b-rec-bg:#1a2f3d;--b-rec-fg:#fff;--b-pro-bg:#854d0e;--b-pro-fg:#fff;--b-del-bg:#166534;--b-del-fg:#fff;--b-can-bg:#404040;--b-can-fg:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
-.wrap{max-width:660px;margin:0 auto;padding:0 16px 56px}
-.strip{height:28px;margin:0 -16px 26px;background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/28px 28px}
-.strip.end{margin:34px -16px 0}
+:root{--c-general:#cfe6f2;--c-selfdevelopment:#c9f0d4;--c-romance:#ffc9dc;--c-spiritual:#d8d9fb;--c-surpriseme:#ffd75e;--c-bazi:#ffd0b0}
+html.dark{--c-general:#1a4a63;--c-selfdevelopment:#14532d;--c-romance:#7a2146;--c-spiritual:#3a3b85;--c-surpriseme:#854d0e;--c-bazi:#7c3a14}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:16px/1.5 Archivo,system-ui,sans-serif;transition:background .2s,color .2s}
+.strip{height:28px;background:repeating-conic-gradient(var(--fg) 0 25%,transparent 0 50%) 0 0/28px 28px}
+.strip.end{margin-top:34px}
+main{max-width:1152px;margin:0 auto;padding:26px 16px 0}
 .jp{font:700 .95rem 'Fuzzy Bubbles',Archivo,cursive;color:var(--mute);margin:0 0 4px}
-h1{font:900 clamp(2.6rem,13vw,4.2rem)/.9 Archivo,sans-serif;letter-spacing:-.045em;text-transform:uppercase;margin:0 0 16px}
-.hl{background:linear-gradient(var(--hi),var(--hi)) 0 92%/100% .45em no-repeat}
-.intro p{margin:0 0 12px;font-size:.95rem;max-width:60ch}
-.intro{margin-bottom:26px}
-.card,section{position:relative;border-radius:3px;padding:18px 18px 12px;margin-bottom:26px;box-shadow:6px 6px 0 rgba(0,0,0,.28);background:#fff}
-.c1{background:var(--sky)}.c2{background:var(--lilac)}.c3{background:#fff}
-.c4{background:var(--ink);color:#fff;box-shadow:6px 6px 0 var(--hi)}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid currentColor;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.top em{font:700 .9rem 'Fuzzy Bubbles',Archivo,cursive;letter-spacing:0;text-transform:none;color:var(--mute)}.c4 .top em{color:var(--hi)}
-h2{font:900 1.55rem/1.1 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
-.hint{color:var(--mute);font-size:.85rem;margin:0 0 10px}.c4 .hint{color:#c9caf0}
-label{display:block;font-weight:700;margin:16px 0 6px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
-input[type=text],input[type=email],input[type=number],input[type=search],select{width:100%;border:2px solid var(--ink);border-radius:2px;padding:12px;font:inherit;font-weight:500;color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none}
-select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
-input:focus,select:focus{outline:3px solid var(--hi);outline-offset:1px}
-.row{display:grid;grid-template-columns:150px 1fr;gap:8px}@media(max-width:440px){.row{grid-template-columns:1fr}}
-.opt{display:flex;gap:12px;align-items:center;padding:12px 14px;margin:8px 0;border:2px solid var(--ink);border-radius:2px;background:#fff;cursor:pointer;font-size:.95rem;font-weight:600;letter-spacing:0;text-transform:none;transition:background .15s,color .15s}
-.opt:hover{background:var(--hi)}
-.opt input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin:0}
-.opt:has(input:checked){background:var(--ink);color:#fff}.opt:has(input:checked) input{accent-color:var(--hi)}
-.item{display:flex;gap:12px;align-items:flex-start;padding:12px 8px;margin:0;cursor:pointer;font-weight:500;font-size:.95rem;letter-spacing:0;text-transform:none;border-bottom:1px solid rgba(0,1,68,.18);transition:background .15s}
-.item input{width:22px;height:22px;accent-color:var(--ink);flex:none;margin:1px 0 0}
-.item:hover{background:rgba(255,215,94,.3)}.item:has(input:checked){background:rgba(255,215,94,.6)}
-.item .p{margin-left:auto;font-weight:800;white-space:nowrap}.item.off{opacity:.45;cursor:not-allowed}.item.off:hover{background:none}
-.gh{font:700 1rem 'Fuzzy Bubbles',Archivo,cursive;color:var(--mute);margin:20px 0 4px}.gh:first-child{margin-top:4px}
-details{border-bottom:2px solid var(--ink)}
-summary{list-style:none;cursor:pointer;padding:14px 0;min-height:50px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:1rem;letter-spacing:.06em;text-transform:uppercase}
-summary::-webkit-details-marker{display:none}summary::after{content:'+';font-size:1.5rem;font-weight:700;line-height:1;transition:transform .25s}
-details[open] summary::after{transform:rotate(45deg)}
-.x{margin:0 0 10px 34px;padding:10px 12px;background:var(--lilac);border:2px dashed var(--ink);border-radius:2px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:.85rem}.x input{width:84px;flex:none}.x[hidden]{display:none}
-.sum div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:.92rem}
-.sum .hint{border:0}.sum .tot{border-bottom:0;border-top:2px solid #fff;margin-top:8px;padding-top:12px;font-weight:900;font-size:1.7rem;letter-spacing:-.02em;align-items:baseline}
-.tot span:first-child{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}.tot span:last-child{color:var(--hi)}
-.btn{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-radius:2px;background:var(--hi);color:var(--ink);padding:15px 16px;font:900 .85rem Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;min-height:52px;margin-bottom:10px;transition:background .2s,color .2s}
-.btn::after{content:'→';font-size:1.2rem;transition:transform .25s}.btn:hover:not(:disabled){background:#fff}.btn:hover:not(:disabled)::after{transform:translateX(5px)}
-.btn:disabled{background:rgba(255,255,255,.2);color:rgba(255,255,255,.55);cursor:not-allowed}
-.err{color:var(--red);font-size:.9rem;font-weight:600;min-height:1.3em;margin:8px 0}.c4 .err{color:var(--hi)}
-.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
-.sug{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
-.chip{border:2px solid var(--ink);border-radius:2px;background:#fff;color:var(--ink);font:600 13px Archivo,sans-serif;padding:6px 10px;min-height:36px;cursor:pointer;word-break:break-all;text-align:left}.chip:hover{background:var(--hi)}
-.sw{margin:0 0 10px}
-.info{border:2px dashed var(--ink);border-radius:2px;background:var(--paper);padding:14px 16px;margin:12px 0 8px;font-size:.88rem}
-.info h3{margin:0 0 6px;font:900 .8rem Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.info p{margin:0 0 10px}.info ul{margin:0 0 12px;padding-left:20px}.info li{margin:0 0 4px}.info h3:not(:first-child){border-top:2px dashed var(--ink);padding-top:12px;margin-top:12px}
-.ok{background:var(--ink);color:#fff;border-radius:3px;padding:20px;margin-bottom:26px;box-shadow:6px 6px 0 var(--hi)}
-.tagline{font:700 1rem 'Fuzzy Bubbles',Archivo,cursive;color:var(--hi);margin:0}
-.code{font:900 clamp(2.6rem,14vw,3.8rem)/1 Archivo,sans-serif;letter-spacing:-.04em;color:var(--hi);margin:6px 0 12px}
-.ok p{margin:0 0 8px}.dl{display:flex;flex-direction:column;padding:10px 0;border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3);margin:12px 0}
-.dl span{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#c9caf0}.dl b{font-size:1.2rem}.small{font-size:.85rem;color:#c9caf0}
-.total{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline}.total b{font:900 2.2rem/1 Archivo;letter-spacing:-.03em;text-transform:none}
-.qris{width:100%;max-width:420px;display:block;margin:12px auto;background:#fff;border-radius:3px;border:2px solid var(--ink)}
-[hidden]{display:none!important}
+header.hd{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
+@media(min-width:768px){header.hd{flex-direction:row;justify-content:space-between;align-items:flex-end}}
+h1{font:900 clamp(2.4rem,11vw,3.8rem)/.9 Archivo,sans-serif;letter-spacing:-.045em;text-transform:uppercase;margin:0}
+.hl{background:linear-gradient(var(--hi),var(--hi)) 0 92%/100% .45em no-repeat;color:var(--fg)}
+.sub{margin:10px 0 0;font:700 .95rem 'Fuzzy Bubbles',Archivo,cursive;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search],select{border:2px solid var(--fg);border-radius:2px;background:var(--card);color:var(--fg);font:500 .95rem Archivo,sans-serif;padding:10px 12px;min-height:44px;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--fg) 50%),linear-gradient(135deg,var(--fg) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+input[type=search]{width:240px;max-width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,tr[tabindex]:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+.icon{width:44px;height:44px;border:2px solid var(--fg);border-radius:2px;background:var(--card);color:var(--fg);cursor:pointer;font-size:1.05rem;line-height:1;transition:background .15s}
+.icon:hover{background:var(--hi);color:#000144}
+.tabs{display:inline-flex;border:2px solid var(--fg);border-radius:2px;overflow:hidden;box-shadow:4px 4px 0 var(--sh)}
+.tab{border:0;background:var(--card);color:var(--fg);padding:8px 16px;min-height:44px;font:800 .78rem Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}
+.tab+.tab{border-left:2px solid var(--fg)}
+.tab:hover{background:var(--hi);color:#000144}
+.tab[aria-selected=true]{background:var(--fg);color:var(--bg)}
+.tab b{font-weight:900;opacity:.65;margin-left:4px}
+.blk{margin-bottom:34px}
+.blk .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:8px;margin-bottom:12px;border-bottom:2px solid var(--fg);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.blk .top>span{font:900 1.5rem/1.1 Archivo,sans-serif;letter-spacing:-.02em}.blk .top b{margin-left:6px;opacity:.55}
+.blk .top em{font:700 .95rem 'Fuzzy Bubbles',Archivo,cursive;letter-spacing:0;text-transform:none;color:var(--mute)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.link{border:0;background:none;padding:6px 0;font:700 .72rem Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fg);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wrapt{overflow-x:auto;border:2px solid var(--fg);border-radius:3px;background:var(--card);box-shadow:6px 6px 0 var(--sh)}
+table{width:100%;min-width:560px;table-layout:fixed;border-collapse:collapse;font-size:.92rem}
+th:nth-child(1){width:13%}th:nth-child(2){width:21%}th:nth-child(3){width:18%}th:nth-child(4){width:14%}th:nth-child(5){width:14%}th:nth-child(6){width:20%}
+thead{background:var(--head);color:var(--headfg)}
+th{padding:12px;text-align:left;font-weight:800;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+td{padding:12px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer;transition:background .15s}tbody tr:hover{background:var(--hover)}
+.code{font-weight:900;white-space:nowrap;letter-spacing:-.01em}
+.nm{font-weight:700}
+.nmw{overflow-wrap:anywhere;word-break:break-word}
+.th{display:flex;flex-wrap:wrap;gap:4px}.th.col{flex-direction:column;align-items:flex-start}
+.tg{display:inline-block;padding:2px 8px;border:2px solid var(--fg);border-radius:2px;background:var(--lilac);font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.tg[data-t=general]{background:var(--c-general)}.tg[data-t=selfdevelopment]{background:var(--c-selfdevelopment)}.tg[data-t=romance]{background:var(--c-romance)}.tg[data-t=spiritual]{background:var(--c-spiritual)}.tg[data-t=surpriseme]{background:var(--c-surpriseme)}.tg[data-t=bazi]{background:var(--c-bazi)}
+.dt{white-space:nowrap}
+.badge{display:inline-block;padding:3px 9px;border:2px solid var(--fg);border-radius:2px;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.s-received{background:var(--b-rec-bg);color:var(--b-rec-fg)}.s-progress{background:var(--b-pro-bg);color:var(--b-pro-fg)}
+.s-delivered{background:var(--b-del-bg);color:var(--b-del-fg)}.s-cancelled{background:var(--b-can-bg);color:var(--b-can-fg)}
+.md{display:none}.sm{display:block;margin-top:6px;font-weight:500}.sd{margin-top:4px;font-size:.78rem;color:var(--mute)}
+@media(min-width:900px){.md{display:table-cell}.sm{display:none}}
+.sh{display:none}
+@media(max-width:899px){.lg{display:none}.sh{display:inline}table{min-width:0}th:nth-child(2){width:40%}th:nth-child(5){width:26%}th:nth-child(6){width:34%}th,td{padding:10px 8px}.dt,.badge{white-space:normal}}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:18px}
+.pg{min-width:40px;min-height:40px;padding:0 10px;border:2px solid var(--fg);border-radius:2px;background:var(--card);color:var(--fg);font:800 .85rem Archivo,sans-serif;cursor:pointer;transition:background .15s}
+.pg:hover:not(:disabled){background:var(--hi);color:#000144}.pg[aria-current=page]{background:var(--fg);color:var(--bg)}.pg:disabled{opacity:.4;cursor:not-allowed}
+.gap{align-self:center;color:var(--mute)}
+.msg{padding:28px 16px;text-align:center}.msg p{margin:0 0 10px}.msg .err{color:var(--red);font-weight:700}
+.btn{display:inline-flex;justify-content:space-between;align-items:center;gap:14px;border:0;border-radius:2px;background:var(--hi);color:#000144;padding:12px 16px;font:900 .8rem Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;min-height:48px;transition:background .2s}
+.btn:hover:not(:disabled){background:#fff;outline:2px solid #000144}
+.note{margin:24px 0 0;font-size:.82rem;color:var(--mute);max-width:70ch}
+#modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,1,68,.55)}
+#modal.open{display:flex}
+.dlg{position:relative;width:100%;max-width:640px;max-height:90vh;overflow:auto;background:var(--card);color:var(--fg);border:2px solid var(--fg);border-radius:3px;padding:22px;box-shadow:6px 6px 0 var(--hi)}
+.x{position:absolute;right:12px;top:10px;border:0;background:none;color:var(--mute);font-size:1.2rem;cursor:pointer;padding:6px 10px}.x:hover{color:var(--fg)}
+.mh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-right:32px;padding-bottom:10px;margin-bottom:10px;border-bottom:2px solid var(--fg)}
+.mh h3{margin:0;font:900 1.55rem/1.1 Archivo,sans-serif;letter-spacing:-.02em;word-break:break-word}
+.cs{margin:0 0 14px;font:700 .95rem 'Fuzzy Bubbles',Archivo,cursive;color:var(--mute)}.cs em{font-style:normal}
+.grid{display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:520px){.grid{grid-template-columns:1fr 1fr}}
+.ic{border:2px solid var(--fg);border-radius:2px;padding:8px 12px;background:var(--card)}
+.il{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:800}
+.iv{display:block;font-weight:700;word-break:break-all}
+.sl{margin:18px 0 8px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:800}
+.tm{border:2px solid var(--fg);border-radius:2px;background:var(--card);padding:10px 14px;margin-bottom:8px}.tm .mn{margin-top:6px;font-weight:600}
+.mf{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:18px}
+.mf span{font-size:.8rem;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><div class="wrap" id="app">
+</style>
+</head>
+<body>
 <div class="strip"></div>
-<p class="jp">任せ屋、 tarot reading services</p>
-<h1>Omaka<wbr>seya.</h1>
-<div class="intro">
-<p>Selamat datang di OMAKASEYA! Jika kamu mendapatkan link dari form ini, maka kamu diperkenankan untuk mendapat sesi dengan tim karyawan kecil kami. Silakan isi satu per satu dan lakukan dengan seksama. <span class="hl">Tidak ada yang perlu dilakukan dengan terburu-buru.</span></p>
-<p>Ingat, bahwasanya Anda <b>tidak memiliki kuasa untuk memilih reader</b> mana yang akan mengerjakan bacaan Anda. Bisa saja Anda hanya akan dibacakan oleh salah satu, salah dua, atau bahkan ketiganya sekaligus. Inilah yang menjadi unik dari toko OMAKASEYA yang berkonsep omakase.</p>
+<main>
+<header class="hd">
+  <div>
+    <p class="jp">任せ屋、 tarot reading services</p>
+    <h1>Reading <span class="hl">tracker.</span></h1>
+    <p class="sub">Last updated: <span id="lastUpdate">—</span></p>
+  </div>
+  <div class="ctl">
+    <input id="q" type="search" placeholder="Cari kode, nama, platform…" autocomplete="off" maxlength="40" aria-label="Cari order">
+    <select id="statusFilter" aria-label="Saring status"></select>
+    <button class="icon" id="dark" type="button" aria-label="Ganti mode gelap" title="Mode gelap">☾</button>
+  </div>
+</header>
+
+<div class="bar"><span id="count"></span><button class="link" id="refresh" type="button">Perbarui sekarang</button></div>
+
+<div id="secs"></div>
+
+<p class="note">Note: Status bersifat view-only dan diperbarui oleh Admin. Demi privasi, nama, kontak, dan email disensor: hanya huruf depan dan belakang tiap kata yang terlihat. Klik baris untuk melihat detail. Urutan: order terbaru di paling atas.</p>
+</main>
+<div class="strip end"></div>
+
+<div id="modal" aria-hidden="true">
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <button class="x" id="mClose" type="button" aria-label="Tutup">✕</button>
+    <div class="mh"><h3 id="mName"></h3><span id="mStatus" class="badge"></span></div>
+    <div class="cs"><em id="mClient"></em></div>
+    <div class="grid">
+      <div class="ic"><span class="il">Kode</span><span class="iv" id="mCode"></span></div>
+      <div class="ic"><span class="il">Platform</span><span class="iv" id="mPlatform"></span></div>
+      <div class="ic"><span class="il">Kontak</span><span class="iv" id="mContact"></span></div>
+      <div class="ic"><span class="il">Email</span><span class="iv" id="mEmail"></span></div>
+      <div class="ic"><span class="il">Tanggal Order</span><span class="iv" id="mOrder"></span></div>
+      <div class="ic"><span class="il">Tanggal Received</span><span class="iv" id="mRecv"></span></div>
+    </div>
+    <div class="sl">Pesanan</div>
+    <div id="mThemes"></div>
+    <div class="mf"><span id="copied" hidden>Link disalin ✓</span><button class="btn" id="share" type="button">Share Link</button></div>
+  </div>
 </div>
-<div id="form">
-<section class="c3"><div class="top"><span>01 / Layanan</span><em>mau pesan apa?</em></div><h2>Mau memesan menu apa?</h2>
-<p class="hint">Pilihan ini hanya untuk menampilkan daftar menu yang sesuai, tidak ikut tercatat di order.</p>
-<label class="opt"><input type="radio" name="svc" value="tarot"><span>Tarot saja</span></label>
-<label class="opt"><input type="radio" name="svc" value="bazi"><span>Bazi saja</span></label>
-<label class="opt"><input type="radio" name="svc" value="both"><span>Tarot dan Bazi</span></label>
-<div class="info" id="baziInfo" hidden><h3>Syarat &amp; Ketentuan Bazi</h3>
-<p>Untuk reading Bazi, kami memerlukan beberapa data pribadi berikut:</p>
-<ul><li>Jenis kelamin biologis</li><li>Tanggal lahir lengkap (tanggal, bulan, dan tahun)</li><li>Jam lahir (menit tidak wajib diketahui)</li></ul>
-<h3>Mengapa data ini diperlukan?</h3>
-<p>Chart Bazi dihitung berdasarkan tahun, bulan, hari, dan jam lahir. Karena pilar jam berganti setiap dua jam, menit kelahiran tidak wajib diketahui. Namun semakin spesifik jam lahirmu, semakin tepat chart dan interpretasinya, dan minimal kami perlu tahu apakah kamu lahir siang atau malam.</p>
-<p>Dalam perhitungan Bazi, jenis kelamin biologis digunakan untuk menentukan arah dan urutan Luck Pillars (siklus keberuntungan 10 tahunan). Data ini hanya digunakan untuk keperluan perhitungan Bazi, bukan untuk menentukan identitas gender. Kami menghormati identitas gender setiap klien.</p>
-<p>Kami memahami bahwa sebagian orang mungkin merasa kurang nyaman membagikan data tersebut. Namun, data ini diperlukan agar chart dapat dihitung dengan tepat. Jika data yang dibutuhkan tidak dapat diberikan, kami belum dapat memproses reading Bazi. Data ini tidak diisi di form ini. Terima kasih atas pengertianmu.</p></div></section>
-<section class="c1"><div class="top"><span>02 / Persetujuan</span><em>wajib ✦</em></div><h2>Persetujuan</h2>
-<label class="opt"><input type="radio" name="agree" value="1"><span>Saya menyetujui sistem toko Omakaseya.</span></label>
-<label class="opt"><input type="radio" name="agree" value="0"><span>Saya tidak menyetujui.</span></label>
-<p class="err" id="noagree" hidden>Terima kasih sudah berkunjung. Kamu perlu menyetujui sistem toko untuk memesan.</p></section>
-<div id="rest" hidden>
-<section class="c2"><div class="top"><span>03 / Informasi Klien</span><em>kenalan dulu~</em></div><h2>Informasi Klien</h2>
-<label>Apakah ini kunjungan pertamamu?</label>
-<label class="opt"><input type="radio" name="visit" value="Belum pernah."><span>Belum pernah.</span></label>
-<label class="opt"><input type="radio" name="visit" value="Sudah pernah."><span>Sudah pernah.</span></label>
-<label for="name">Nama Klien</label><p class="hint">Nama untuk sampul PDF. Boleh nama samaran atau inisial. Jika lebih dari satu orang, tulis semuanya, contoh: Muzakiel / Finnian (teman).</p>
-<input id="name" type="text" maxlength="60" autocomplete="off">
-<label for="contact">Kontak Utama</label><p class="hint">Kontak yang kamu pakai untuk menghubungi kami. Hasil bacaan dikirim ke sini.</p>
-<div class="row"><select id="platform"><option>Twitter</option><option>Telegram</option><option>WhatsApp</option></select><input id="contact" type="text" maxlength="80" placeholder="Username atau nomor"></div>
-<label for="email">Kontak Email</label><p class="hint">Dipakai bila akunmu bermasalah saat sesi (suspend Twitter/X, banned Telegram).</p>
-<input id="email" type="email" maxlength="120" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="nama@gmail.com" style="margin-bottom:0">
-<div class="sug" id="esug" hidden></div><p class="err" id="eerr" role="alert" hidden></p><div style="height:6px"></div>
-<div class="hp" aria-hidden="true"><label>Website<input id="website" type="text" tabindex="-1" autocomplete="off"></label></div></section>
-<section class="c3"><div class="top"><span>04 / Pilihan Menu</span><em>pilih satu atau lebih</em></div><h2>Pilihan Menu</h2><p class="hint" id="menuHint">Pilih jenis layanan di bagian 01 dulu.</p>
-<div class="sw" id="msearchw" hidden><input id="msearch" type="search" placeholder="Cari menu, contoh: ghosting, karier, bazi…" maxlength="40" autocomplete="off" aria-label="Cari menu"></div>
-<p class="hint" id="mnone" hidden>Tidak ada menu yang cocok. Coba kata kunci lain.</p><div id="menu"></div></section>
-<section class="c4"><div class="top"><span>05 / Ringkasan</span><em>cek lagi ya</em></div><div class="sum" id="sum"></div><p class="hint" style="margin-top:12px">Harga final dihitung ulang oleh sistem saat order dikirim.</p>
-<div class="err" id="err" role="alert"></div><button class="btn" id="go" disabled>Kirim order</button></section>
-</div></div>
-<div id="done" hidden></div>
-<div class="strip end"></div></div>
+
 <script src="config.js"></script>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const idr=n=>'Rp '+Number(n).toLocaleString('id-ID');
-let CFG,IDX={},SVC={},sel={},KEY=null,busy=false,agreed=false,CH='';
-    const DOMS=['gmail.com','yahoo.com','yahoo.co.id','outlook.com','hotmail.com','icloud.com','aol.com','live.com','proton.me'],
-     TYPO={'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gmil.com':'gmail.com','gnail.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmail.cm':'gmail.com','gmail.om':'gmail.com','yaho.com':'yahoo.com','yahooo.com':'yahoo.com','yahoo.con':'yahoo.com','yahoo.co':'yahoo.com','hotmial.com':'hotmail.com','hotmal.com':'hotmail.com','hotmail.con':'hotmail.com','outlok.com':'outlook.com','outlook.con':'outlook.com','iclod.com':'icloud.com','icloud.con':'icloud.com'},
-     isEmail=v=>/^[^\s@]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v)&&!/\.\./.test(v);
-    let eTouched=false;
-    function emailUi(){const v=$('#email').value.trim(),i=v.indexOf('@'),one=i>-1&&i===v.lastIndexOf('@'),dom=one?v.slice(i+1).toLowerCase():'';let list=[],msg='';
-     if(TYPO[dom]){list=[v.slice(0,i)+'@'+TYPO[dom]];msg='Domainnya kelihatan typo. Maksud kamu '+list[0]+'?'}
-     else{if(v&&!/\s/.test(v)&&(i<0||one)){const u=i<0?v:v.slice(0,i);if(u)list=DOMS.filter(x=>x.startsWith(dom)&&x!==dom).slice(0,6).map(x=>u+'@'+x)}
-      if(eTouched&&!isEmail(v))msg=!v?'Email wajib diisi.':/\s/.test(v)?'Email tidak boleh mengandung spasi.':i<0?'Email harus memakai @, contoh: nama@gmail.com.':'Format email belum benar, contoh: nama@gmail.com.'}
-     const sg=$('#esug');sg.innerHTML=list.map(x=>`<button type="button" class="chip" data-e="${esc(x)}">${esc(x)}</button>`).join('');sg.hidden=!list.length;
-     const er=$('#eerr');er.textContent=msg;er.hidden=!msg}
-    
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ST={received:'Form Received',progress:'On Progress',delivered:'Delivered',cancelled:'Cancelled'},PAGE=15,REFRESH_MS=60000;
+let ALL=[],status='',q='',loaded=false,loading=false,lastFocus=null,openCode='';
+const SEC=[{k:'a',t:'Aktif',em:'lagi dikerjakan ✦',f:o=>isActive(o),p:1},{k:'d',t:'Completed',em:'sudah selesai ✦',f:o=>!isActive(o),p:1}];
+$('#secs').innerHTML=SEC.map(s=>`<section class="blk" id="sec-${s.k}"><div class="top"><span>${s.t}<b id="c-${s.k}">0</b></span><em>${s.em}</em></div><div class="wrapt"><table><thead><tr><th class="md">Kode</th><th>Nama</th><th class="md">Tema</th><th class="md">Order</th><th>Received</th><th><span class="lg">Status Pesanan</span><span class="sh">Status</span></th></tr></thead><tbody id="body-${s.k}"></tbody></table><div id="state-${s.k}"></div></div><nav class="pager" id="pager-${s.k}" aria-label="Halaman ${s.t}"></nav></section>`).join('');
+// Ambil daftar pesanan dari respon API; toleran terhadap nama field lain / format string.
+const ITEM_KEYS=['items','item','pesanan','menu','menus','reading','readings'];
+function itemsOf(o){let v;for(const k of ITEM_KEYS){const x=o[k];if(Array.isArray(x)&&x.length||typeof x==='string'&&x.trim()){v=x;break}}
+ if(v==null)return[];
+ if(typeof v==='string')v=v.split(/\s*[,;|\n]\s*/);
+ return(Array.isArray(v)?v:[v]).map(x=>x&&typeof x==='object'?(x.label||x.name||x.title||x.menu||''):x).map(x=>String(x).trim()).filter(Boolean)}
+const slug=t=>String(t).toLowerCase().replace(/[^a-z]/g,'');
 const note=()=>{try{parent.postMessage({omk:document.documentElement.scrollHeight},'*')}catch(e){}};
 new ResizeObserver(note).observe(document.body);
-function build(){const m=$('#menu');CFG.groups.forEach(g=>{const svc=(g.service==='bazi'||g.name==='Bazi')?'bazi':'tarot';const h=document.createElement('div');h.className='gh';h.dataset.svc=svc;h.textContent=g.name==='Coming Soon'?'Segera hadir':g.name;m.appendChild(h);
- g.cats.forEach(c=>{c.items.forEach(i=>{IDX[i.id]=i;SVC[i.id]=svc});const d=document.createElement('details');d.dataset.svc=svc;d.dataset.g=g.name;
- d.innerHTML=`<summary><span>${esc(c.name)}</span><small data-n="${esc(g.name+c.name)}"></small></summary>`+c.items.map(i=>{const off=i.enabled===false;
- return `<label class="item${off?' off':''}"><input type="checkbox" value="${i.id}" ${off?'disabled':''}><span>${esc(i.name)}${off?' <small>(coming soon)</small>':''}</span><span class="p">${off?'':idr(i.price)+(i.kind==='perQuestion'?' / '+(i.unit||'pertanyaan'):'')}</span></label>`+
- (i.kind==='perQuestion'?`<div class="x" data-x="${i.id}" hidden>Jumlah ${esc(i.unit||'pertanyaan')} <input type="number" min="1" max="${CFG.defaults.maxQuestions}" value="1" data-f="q"></div>`:'')+
- (i.kind==='custom'?`<div class="x" data-x="${i.id}" hidden>Tambahan kartu (mulai 5 kartu; +${idr(i.extraCardPrice)}/kartu) <input type="number" min="0" max="${CFG.defaults.maxExtraCards}" value="0" data-f="e"></div>`:'')}).join('');
- m.appendChild(d)})})}
-function show(){const mb=CH==='bazi'||CH==='both',mt=CH==='tarot'||CH==='both';
-     $$('#menu [data-svc]').forEach(e=>{e.hidden=!(e.dataset.svc==='bazi'?mb:mt)});$('#baziInfo').hidden=!mb;$('#menuHint').hidden=!!CH;
-     Object.keys(sel).forEach(id=>{if(SVC[id]==='bazi'?mb:mt)return;delete sel[id];const c=$('#menu input[value="'+id+'"]'),x=$('[data-x="'+id+'"]');if(c)c.checked=false;if(x)x.hidden=true});filt()}
-    function filt(){const k=($('#msearch').value||'').trim().toLowerCase(),mb=CH==='bazi'||CH==='both',mt=CH==='tarot'||CH==='both';let gh=null,cnt=0,any=false;const fin=()=>{if(gh)gh.hidden=!cnt};
-     [...$('#menu').children].forEach(e=>{
-      if(e.classList.contains('gh')){fin();gh=e;cnt=0;return}
-      if(e.tagName!=='DETAILS')return;
-      const ok=e.dataset.svc==='bazi'?mb:mt,cat=e.querySelector('summary span').textContent,g=e.dataset.g||'';let n=0;
-      e.querySelectorAll('label.item').forEach(l=>{const c=l.querySelector('input'),hit=ok&&(!k||c.checked||(l.textContent+' '+cat+' '+g).toLowerCase().includes(k));l.hidden=!hit;if(hit)n++});
-      e.hidden=!ok||!n;
-      if(k&&n&&!e.open){e.open=true;e.dataset.so='1'}else if(!k&&e.dataset.so){e.open=false;delete e.dataset.so}
-      if(!e.hidden){cnt++;any=true}});
-     fin();$('#mnone').hidden=!(CH&&k&&!any);$('#msearchw').hidden=!CH}
-    function calc(){let t=0,rows=[];for(const[id,s]of Object.entries(sel)){const m=IDX[id];let a=m.price,l=m.name;
- if(m.kind==='perQuestion'){a*=s.q;l+=` (${s.q} ${m.unit||'pertanyaan'})`}if(m.kind==='custom'){a+=s.e*m.extraCardPrice;if(s.e)l+=` (+${s.e} kartu)`}t+=a;rows.push([l,a])}return{t,rows}}
-function paint(){const{t,rows}=calc();$('#sum').innerHTML=rows.length?rows.map(r=>`<div><span>${esc(r[0])}</span><span>${idr(r[1])}</span></div>`).join('')+`<div class="tot"><span>Total</span><span>${idr(t)}</span></div>`:'<span class="hint">Belum ada menu dipilih.</span>';
- const ok=agreed&&$('input[name=visit]:checked')&&$('#name').value.trim()&&$('#contact').value.trim()&&isEmail($('#email').value.trim())&&CH&&rows.length&&!busy;$('#go').disabled=!ok;note()}
-document.addEventListener('change',e=>{const t=e.target;
- if(t.name==='svc'){CH=t.value;show()}
-     if(t.name==='agree'){agreed=t.value==='1';$('#rest').hidden=!agreed;$('#noagree').hidden=agreed}
- if(t.type==='checkbox'&&IDX[t.value]){const x=document.querySelector(`[data-x="${t.value}"]`);if(t.checked)sel[t.value]={q:1,e:0};else delete sel[t.value];if(x)x.hidden=!t.checked}
- paint()});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='msearch'){filt();return}const x=t.closest&&t.closest('[data-x]');if(x&&sel[x.dataset.x]){const lim=t.dataset.f==='q'?CFG.defaults.maxQuestions:CFG.defaults.maxExtraCards,min=t.dataset.f==='q'?1:0;sel[x.dataset.x][t.dataset.f]=Math.max(min,Math.min(lim,parseInt(t.value,10)||min))}paint()});
-async function submit(){if(busy)return;busy=true;$('#go').disabled=true;$('#go').textContent='Mengirim...';$('#err').textContent='';
- KEY=KEY||(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)+'0000000000');
- const body={key:KEY,agreed,visit:$('input[name=visit]:checked').value,name:$('#name').value,platform:$('#platform').value,contact:$('#contact').value,email:$('#email').value,website:$('#website').value,
-  items:Object.entries(sel).map(([id,s])=>({id,questions:s.q,extraCards:s.e}))};
- try{if(!window.API_URL||/GANTI/.test(window.API_URL))throw new Error('Form order belum tersambung.');
-  const r=await fetch(window.API_URL,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
-  if(!j.ok)throw new Error(j.message||'Gagal mengirim. Silakan coba lagi.');done(j,body.platform)}
- catch(e){$('#err').textContent=e.message;busy=false;$('#go').textContent='Kirim order';paint()}} // KEY dipertahankan: coba ulang tidak membuat order ganda
-function done(j,platform){KEY=null;const dl=j.deadline?new Date(j.deadline+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'-';
- $('#form').hidden=true;const d=$('#done');d.hidden=false;
- d.innerHTML=`<div class="ok"><p class="tagline">Order diterima${j.duplicate?' (sudah tercatat sebelumnya)':''}</p><div class="code">${esc(j.code)}</div>
- <p>${(j.items||[]).map(i=>esc(i.label)).join(', ')}</p><p class="dl"><span>Perkiraan deadline</span><b>${esc(dl)}</b></p><p class="small">Simpan kode ini. Pembaca akan menghubungimu lewat <b>${esc(platform)}</b>.</p></div>
- <section class="card c2"><div class="top"><span>Pembayaran</span><em>last step ✦</em></div><p class="total">Total <b>${idr(j.total)}</b></p><p class="hint">Bayar dengan QRIS, lalu <b>kirim bukti pembayaran lewat chat</b> ke pembaca.</p>
- <img class="qris" src="/qris.png" alt="Kode QRIS" onerror="this.style.display='none'"></section>`;scrollTo(0,0);note()}
-$('#go').addEventListener('click',submit);['name','contact','email'].forEach(i=>$('#'+i).addEventListener('input',paint));
-    $('#email').addEventListener('input',emailUi);$('#email').addEventListener('blur',()=>{eTouched=true;emailUi()});
-    $('#esug').addEventListener('mousedown',e=>e.preventDefault());
-    $('#esug').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-e]');if(!b)return;$('#email').value=b.dataset.e;eTouched=true;emailUi();paint();$('#email').focus()});
-fetch('menus.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>{CFG=c;build();show();paint()}).catch(()=>{});
-</script></body></html>
+
+const fmtDate=s=>s?new Date(s+'T00:00:00+07:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Jakarta'}):'—';
+const isActive=o=>o.status==='received'||o.status==='progress';
+function rows(sec){
+  const k=q.trim().toLowerCase();
+  return ALL.filter(o=>sec.f(o)&&(!status||o.status===status)&&(!k||[o.code,o.name,o.platform,o.contact,o.email,o.items.join(' '),(o.tema||[]).join(' ')].join(' ').toLowerCase().includes(k)));
+}   // ALL sudah diurutkan terbaru di atas (n menurun), jadi tiap tabel terbaru di paling atas
+
+// Kolom Tema: nama grup dari menus.json (General, Self Development, Romance, Spiritual, Surprise Me!), tanpa jumlah pertanyaan/kartu.
+// Label order dicocokkan ke nama menu di menus.json. Kalau tidak ketemu, dipakai kata tema di THEMES atau nama menu tanpa "(...)".
+const THEMES=['spiritual','bazi','romance','general'],THEME_RE=new RegExp(THEMES.join('|'),'i');
+let MAP=[];
+function buildMap(c){MAP=[];((c&&c.groups)||[]).forEach(g=>g.cats.forEach(k=>k.items.forEach(i=>MAP.push([String(i.name).toLowerCase(),g.name.split(',')[0].trim()]))));MAP.sort((a,b)=>b[0].length-a[0].length)}
+function themeOf(l){const raw=String(l),low=raw.toLowerCase(),s=raw.replace(/\s*\([^)]*\)/g,'').trim(),h=MAP.find(m=>low.startsWith(m[0]))||MAP.find(m=>low.includes(m[0])),t=s.match(THEME_RE);return h?h[1]:t?t[0]:s}
+function themes(items){const out=[];(items||[]).forEach(l=>{const v=themeOf(l);if(v&&!out.some(x=>x.toLowerCase()===v.toLowerCase()))out.push(v)});return out}
+function tr(o){
+  const tg=o.tema||[],tags=tg.length?tg.map(i=>`<span class="tg" data-t="${slug(i)}">${esc(i)}</span>`).join(''):'—',thw=`<div class="th${tg.length>=3?' col':''}">${tags}</div>`;
+  return `<tr tabindex="0" data-n="${o.n}"><td class="code md">${esc(o.code||'—')}</td><td class="nm"><div class="nmw">${esc(o.name)}<div class="sm">${thw}</div></div></td>
+<td class="md">${thw}</td>
+<td class="md dt">${esc(fmtDate(o.orderDate))}</td><td class="dt">${esc(fmtDate(o.deadline))}</td><td><span class="badge s-${esc(o.status)}">${esc(ST[o.status]||o.status)}</span></td></tr>`;
+}
+function pager(sec,pages){
+  const el=$('#pager-'+sec.k),page=sec.p,d=`data-s="${sec.k}"`;if(pages<=1){el.innerHTML='';return}
+  const set=new Set([1,pages,page-1,page,page+1]),list=[...set].filter(p=>p>=1&&p<=pages).sort((a,b)=>a-b);
+  let h=`<button class="pg" ${d} data-p="${page-1}" ${page<=1?'disabled':''} aria-label="Sebelumnya">‹</button>`,prev=0;
+  list.forEach(p=>{if(prev&&p-prev>1)h+='<span class="gap">…</span>';h+=`<button class="pg" ${d} data-p="${p}" ${p===page?'aria-current="page"':''}>${p}</button>`;prev=p});
+  el.innerHTML=h+`<button class="pg" ${d} data-p="${page+1}" ${page>=pages?'disabled':''} aria-label="Berikutnya">›</button>`;
+}
+function counts(){
+  const sel=$('#statusFilter'),keys=['received','progress','delivered'].concat(ALL.some(o=>o.status==='cancelled')?['cancelled']:[]);
+  if(sel.dataset.k!==keys.join()){sel.innerHTML='<option value="">All Status</option>'+keys.map(s=>`<option value="${s}">${ST[s]}</option>`).join('');sel.dataset.k=keys.join();sel.value=status}
+}
+function render(){
+  counts();if(!loaded)return;let tot=0;
+  SEC.forEach(sec=>{const r=rows(sec),pages=Math.max(1,Math.ceil(r.length/PAGE));sec.p=Math.min(sec.p,pages);tot+=r.length;
+    $('#c-'+sec.k).textContent=r.length;
+    $('#body-'+sec.k).innerHTML=r.slice((sec.p-1)*PAGE,sec.p*PAGE).map(tr).join('');
+    $('#state-'+sec.k).innerHTML=r.length?'':`<div class="msg"><p><b>${ALL.some(sec.f)?'Tidak ada order yang cocok.':sec.k==='a'?'Tidak ada order aktif.':'Belum ada order selesai.'}</b></p></div>`;
+    pager(sec,pages)});
+  $('#count').textContent=tot+' order';note();
+}
+function fail(msg){
+  if(loaded)return;
+  SEC.forEach(x=>{$('#body-'+x.k).innerHTML='';$('#pager-'+x.k).innerHTML='';$('#state-'+x.k).innerHTML='';$('#c-'+x.k).textContent=''});$('#count').textContent='';$('#lastUpdate').textContent='gagal memuat';
+  $('#state-a').innerHTML=`<div class="msg"><p class="err">${esc(msg)}</p><button class="btn" type="button" id="retry">Coba lagi</button></div>`;note();
+}
+async function load(){
+  if(loading)return;loading=true;$('#refresh').disabled=true;
+  if(!loaded)$('#state-a').innerHTML='<div class="msg"><p>Memuat data order…</p></div>';
+  try{
+    if(!window.API_URL||/GANTI/.test(window.API_URL))throw new Error('Tracker belum tersambung ke data order.');
+    const r=await fetch(window.API_URL+(window.API_URL.includes('?')?'&':'?')+'action=tracker&t='+Date.now(),{cache:'no-store'});
+    const j=await r.json();
+    if(!j||!j.ok||!Array.isArray(j.orders))throw new Error('Data order belum bisa dibaca.');
+    ALL=j.orders.map(o=>{const it=itemsOf(o),tm=Array.isArray(o.themes)&&o.themes.length?o.themes.map(x=>String(x).trim()).filter(Boolean):themes(it);return Object.assign({},o,{items:it,tema:tm.filter((x,i)=>tm.findIndex(y=>y.toLowerCase()===x.toLowerCase())===i)})}).sort((a,b)=>b.n-a.n);loaded=true;
+    $('#lastUpdate').textContent=new Date(j.updated).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'}).replace('.',':')+' WIB';
+    render();
+    if(openCode){const o=ALL.find(x=>String(x.code).toLowerCase()===openCode.toLowerCase());openCode='';if(o)openModal(o)}
+  }catch(e){fail(e&&e.message&&!/fetch|json|network|load failed/i.test(e.message)?e.message:'Tidak bisa terhubung ke server. Periksa koneksi lalu coba lagi.')}
+  finally{loading=false;$('#refresh').disabled=false}
+}
+/* modal */
+let cur=null;
+function openModal(o){
+  cur=o;lastFocus=document.activeElement;
+  $('#mName').textContent=o.name;const b=$('#mStatus');b.textContent=ST[o.status]||o.status;b.className='badge s-'+o.status;
+  $('#mClient').textContent=o.visit==='Sudah pernah.'?'It\u2019s nice to see you around again. Welcome back, the cards missed you! ✦':o.visit==='Belum pernah.'?'Welcome to your first journey together! ✦':'';
+  $('#mCode').textContent=o.code||'—';$('#mPlatform').textContent=o.platform||'—';$('#mContact').textContent=o.contact||'—';$('#mEmail').textContent=o.email||'—';
+  $('#mOrder').textContent=fmtDate(o.orderDate);$('#mRecv').textContent=fmtDate(o.deadline);
+  const grp={},tl=(o.tema||[]).slice();if(o.menus&&typeof o.menus==='object'&&!Array.isArray(o.menus))Object.keys(o.menus).forEach(t=>{grp[t.toLowerCase()]=[].concat(o.menus[t]).map(String).filter(Boolean);if(!tl.some(x=>x.toLowerCase()===t.toLowerCase()))tl.push(t)});(o.items||[]).forEach(m=>{const t=themeOf(m),k=t.toLowerCase();(grp[k]=grp[k]||[]).push(m);if(!tl.some(x=>x.toLowerCase()===k))tl.push(t)});
+  $('#mThemes').innerHTML=tl.length?tl.map(t=>`<div class="tm"><span class="tg" data-t="${slug(t)}">${esc(t)}</span>${(grp[t.toLowerCase()]||[]).map(m=>`<div class="mn">${esc(m)}</div>`).join('')}</div>`).join(''):'<div class="tm">—</div>';
+  $('#copied').hidden=true;$('#modal').classList.add('open');$('#modal').setAttribute('aria-hidden','false');$('#mClose').focus();
+}
+function closeModal(){$('#modal').classList.remove('open');$('#modal').setAttribute('aria-hidden','true');cur=null;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('#mClose').addEventListener('click',closeModal);
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeModal()});
+$('#share').addEventListener('click',async()=>{
+  if(!cur||!cur.code)return;const url=location.origin+location.pathname+'?kode='+encodeURIComponent(cur.code);
+  try{await navigator.clipboard.writeText(url);$('#copied').hidden=false}catch(e){prompt('Salin link ini:',url)}
+});
+/* events */
+const openRow=t=>{const o=ALL.find(x=>String(x.n)===t.dataset.n);if(o)openModal(o)};
+$('#secs').addEventListener('click',e=>{const t=e.target.closest('tr[data-n]');if(t)return openRow(t);
+  const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const sc=SEC.find(x=>x.k===b.dataset.s);if(sc){sc.p=+b.dataset.p;render();$('#sec-'+sc.k).scrollIntoView()}});
+$('#secs').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest('tr[data-n]');if(!t)return;e.preventDefault();openRow(t)});
+$('#q').addEventListener('input',e=>{q=e.target.value;SEC.forEach(x=>x.p=1);render()});
+$('#statusFilter').addEventListener('change',e=>{status=e.target.value;SEC.forEach(x=>x.p=1);render()});
+$('#refresh').addEventListener('click',load);
+document.addEventListener('click',e=>{if(e.target.id==='retry')load()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&loaded)load()});
+setInterval(()=>{if(!document.hidden)load()},REFRESH_MS);
+function theme(){$('#dark').textContent=document.documentElement.classList.contains('dark')?'☀':'☾'}
+$('#dark').addEventListener('click',()=>{const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('omk-theme',d?'dark':'light')}catch(e){}theme()});
+theme();
+// tautan langsung: tracker?kode=OMK-0091  (membuka detail order itu)
+(function(){const v=(new URLSearchParams(location.search).get('kode')||(/^#OMK-\d+$/i.test(location.hash)?location.hash.slice(1):'')).slice(0,40);if(v){q=v;$('#q').value=v;openCode=v}})();
+fetch('menus.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>{buildMap(c);if(loaded)render()}).catch(()=>{});
+load();
+</script>
+</body>
+</html>
